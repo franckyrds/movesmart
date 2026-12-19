@@ -491,84 +491,38 @@ transform:translateX(4px);
 transform:translateY(0) scale(.98);
 }
 
-/* SLIDER BUTTONS */
-
-.slider-controls{
-display:flex;
-justify-content:flex-end;
-gap:10px;
-margin-bottom:10px;
-}
-  
-.slider-btn{
-width:44px;
-height:44px;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-border-radius:14px;
-
-background:rgba(255,255,255,0.05);
-
-border:1px solid rgba(255,255,255,0.08);
-
-backdrop-filter:blur(18px);
-
-color:#e2e8f0;
-
-font-size:1rem;
-font-weight:400;
-
-cursor:pointer;
-
-transition:
-transform .3s ease,
-background .3s ease,
-border-color .3s ease,
-color .3s ease,
-box-shadow .3s ease;
-}
-
-.slider-btn:hover{
-transform:translateY(-2px);
-
-background:rgba(124,92,255,0.14);
-
-border-color:rgba(124,92,255,0.22);
-
-color:white;
-
-box-shadow:0 8px 20px rgba(5,8,22,0.24);
-}
-
-.slider-btn:active{
-transform:translateY(0) scale(.96);
-}
-
 /* DESTINATIONS */
 
 .destinations-grid{
-display:flex;
-gap:16px;
-
-overflow-x:auto;
-
-scrollbar-width:none;
-
-padding-bottom:10px;
-padding-left:2px;
-padding-right:8px;
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 6px 14px;
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:6px;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#596582 transparent;
 }
 
 .destinations-grid::-webkit-scrollbar{
-display:none;
+  height:6px;
+}
+
+.destinations-grid::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+.destinations-grid::-webkit-scrollbar-thumb{
+  background:#596582;
+  border-radius:10px;
 }
 
 .destination-card{
 min-width:190px;
 height:245px;
+scroll-snap-align:start;
 
 border-radius:28px;
 
@@ -791,10 +745,6 @@ transform:translateY(0);
 /* MOBILE */
 
 @media(max-width:900px){
-
-.slider-controls{
-display:none;
-}
 
 .mobile-btn{
 display:block;
@@ -1493,26 +1443,6 @@ Toutes les destinations
 
 </div>
 
-<div class="slider-controls">
-
-<button
-type="button"
-class="slider-btn"
-onclick="scrollDestinations(-320)"
-aria-label="Afficher les destinations précédentes">
-‹
-</button>
-
-<button
-type="button"
-class="slider-btn"
-onclick="scrollDestinations(320)"
-aria-label="Afficher les destinations suivantes">
-›
-</button>
-
-</div>
-
 <div class="destinations-grid">
 
 <a href="paris.html" class="destination-card fade-up">
@@ -1884,19 +1814,6 @@ threshold:0.15
 document.querySelectorAll('.fade-up').forEach(el => {
 observer.observe(el);
 });
-
-/* SLIDER DESTINATIONS */
-
-function scrollDestinations(distance){
-
-const slider = document.querySelector('.destinations-grid');
-
-slider.scrollBy({
-left:distance,
-behavior:'smooth'
-});
-
-}
 
 /* RECHERCHE AVEC ENTRÉE */
 
