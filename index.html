@@ -1271,80 +1271,360 @@ Explorer →
 </section>
 
 <!-- EXPÉRIENCES -->
+<style>
+  .vidolta-xp,
+  .vidolta-xp * {
+    box-sizing: border-box;
+  }
 
-<section class="section experiences-section" aria-labelledby="experiences-title">
+  .vidolta-xp {
+    --xp-accent: #f5ce73;
+    color: #fff;
+  }
 
-  <div class="experiences-header fade-up">
+  /* Panorama */
+  .vidolta-xp .xp-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(370px, 32vw, 500px);
+    padding: clamp(28px, 4.5vw, 76px);
+    overflow: hidden;
+    border-radius: 22px;
+    background: #101c30;
+  }
 
-    <div class="experiences-heading">
-      <h2 id="experiences-title">Des expériences à vivre</h2>
-      <p>Événements, traditions et moments à vivre au fil de vos voyages.</p>
+  .vidolta-xp .xp-panorama {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 58%;
+  }
+
+  .vidolta-xp .xp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      rgba(6, 14, 28, .84),
+      rgba(6, 14, 28, .57) 48%,
+      rgba(6, 14, 28, .12)
+    );
+  }
+
+  .vidolta-xp .xp-content {
+    max-width: 760px;
+  }
+
+  .vidolta-xp .xp-signature {
+    margin: 0 0 18px;
+    color: var(--xp-accent);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+
+  .vidolta-xp .xp-title {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 3.4vw, 3.8rem);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .vidolta-xp .xp-title span {
+    display: block;
+  }
+
+  .vidolta-xp .xp-description {
+    max-width: 480px;
+    margin: 20px 0 26px;
+    color: #f1f3f6;
+    font-size: clamp(.95rem, 1.2vw, 1.1rem);
+    line-height: 1.65;
+  }
+
+  .vidolta-xp .xp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 48px;
+    padding: 14px 22px;
+    border-radius: 9px;
+    background: var(--xp-accent);
+    color: #111a29;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background .2s ease;
+  }
+
+  .vidolta-xp .xp-button:hover {
+    background: #ffe1a0;
+  }
+
+  /* Petites vignettes */
+  .vidolta-xp .xp-label {
+    margin: 24px 0 12px;
+    color: #c4cbd7;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .vidolta-xp .xp-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vidolta-xp .xp-shortcuts > li {
+    min-width: 0;
+  }
+
+  .vidolta-xp .xp-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 12px;
+    border: 1px solid #293447;
+    border-radius: 13px;
+    background: #101b2c;
+    color: #fff;
+    text-decoration: none;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .vidolta-xp .xp-shortcut:hover {
+    border-color: var(--xp-accent);
+    background: #17243a;
+  }
+
+  .vidolta-xp .xp-shortcut img {
+    display: block;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .vidolta-xp .xp-shortcut-copy {
+    min-width: 0;
+  }
+
+  .vidolta-xp .xp-category {
+    display: block;
+    margin-bottom: 5px;
+    color: #bbc5d4;
+    font-size: .72rem;
+    line-height: 1.4;
+  }
+
+  .vidolta-xp .xp-name {
+    display: block;
+    color: #fff;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .vidolta-xp .xp-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--xp-accent);
+  }
+
+  .vidolta-xp a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  /* Tablette */
+  @media (max-width: 1100px) {
+    .vidolta-xp .xp-shortcuts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .vidolta-xp .xp-hero {
+      min-height: 400px;
+      padding: 32px 22px;
+      border-radius: 16px;
+    }
+
+    .vidolta-xp .xp-panorama {
+      object-position: 58% center;
+    }
+
+    .vidolta-xp .xp-hero::before {
+      background: linear-gradient(
+        90deg,
+        rgba(6, 14, 28, .82),
+        rgba(6, 14, 28, .62)
+      );
+    }
+
+    .vidolta-xp .xp-title {
+      font-size: clamp(1.75rem, 7vw, 2.4rem);
+    }
+
+    .vidolta-xp .xp-button {
+      width: 100%;
+    }
+
+    .vidolta-xp .xp-shortcuts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vidolta-xp .xp-button,
+    .vidolta-xp .xp-shortcut {
+      transition: none;
+    }
+  }
+</style>
+
+<section class="section vidolta-xp" aria-labelledby="experiences-title">
+
+  <div class="xp-hero">
+
+    <img
+      class="xp-panorama"
+      src="images/evenementiel-hero.webp"
+      alt=""
+      width="1672"
+      height="941"
+      loading="eager"
+      fetchpriority="high">
+
+    <div class="xp-content">
+
+      <p class="xp-signature" lang="en">One Day In Your Life</p>
+
+      <h2 class="xp-title" id="experiences-title">
+        Des expériences à vivre.
+        <span>Des souvenirs à garder.</span>
+      </h2>
+
+      <p class="xp-description">
+        Événements, traditions et moments d’exception :
+        trouvez votre prochaine raison de partir.
+      </p>
+
+      <a href="events.html" class="xp-button">
+        Explorer les expériences
+        <span aria-hidden="true">→</span>
+      </a>
+
     </div>
-
-    <a href="events.html" class="view-all-btn">
-      Explorer tous les événements
-      <span aria-hidden="true">→</span>
-    </a>
 
   </div>
 
-  <div class="experiences-grid">
+  <div role="navigation" aria-label="Sélection d’expériences">
 
-   <a href="fruhlingsfest-munich.html" class="experience-card fade-up">
+    <p class="xp-label">À découvrir</p>
 
-      <img
-        src="images/fruhlingsfest-munich.webp"
-        alt=""
-        loading="lazy">
+    <ul class="xp-shortcuts" role="list">
 
-      <div class="experience-overlay">
-        <span class="experience-category">Festival</span>
-        <h3>Frühlingsfest Munich 2027</h3>
-      </div>
+      <li>
+        <a href="fruhlingsfest-munich.html" class="xp-shortcut">
+          <img
+            src="images/fruhlingsfest-munich.webp"
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async">
 
-    </a>
+          <span class="xp-shortcut-copy">
+            <span class="xp-category">Festival · Munich</span>
+            <span class="xp-name">Frühlingsfest 2027</span>
+          </span>
 
-    <a href="euro-2028.html" class="experience-card fade-up">
+          <span class="xp-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
 
-      <img
-        src="images/event-euro-2028.webp"
-        alt=""
-        loading="lazy">
+      <li>
+        <a href="euro-2028.html" class="xp-shortcut">
+          <img
+            src="images/event-euro-2028.webp"
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async">
 
-      <div class="experience-overlay">
-        <span class="experience-category">Football</span>
-        <h3>Euro 2028</h3>
-      </div>
+          <span class="xp-shortcut-copy">
+            <span class="xp-category">Football</span>
+            <span class="xp-name">Euro 2028</span>
+          </span>
 
-    </a>
+          <span class="xp-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
 
-    <a href="stades-euro-2028.html" class="experience-card fade-up">
+      <li>
+        <a href="stades-euro-2028.html" class="xp-shortcut">
+          <img
+            src="images/stades-euro-2028-manchester-city.webp"
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async">
 
-      <img
-        src="images/stades-euro-2028-manchester-city.webp"
-        alt=""
-        loading="lazy">
+          <span class="xp-shortcut-copy">
+            <span class="xp-category">Stades &amp; villes hôtes</span>
+            <span class="xp-name">Les stades de l’Euro</span>
+          </span>
 
-      <div class="experience-overlay">
-        <span class="experience-category">Les villes hôtes</span>
-        <h3>Stades de l’Euro 2028</h3>
-      </div>
+          <span class="xp-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
 
-    </a>
+      <li>
+        <a href="jo-2028.html" class="xp-shortcut">
+          <img
+            src="images/jo-2028-santa-monica.webp"
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async">
 
-    <a href="jo-2028.html" class="experience-card fade-up">
+          <span class="xp-shortcut-copy">
+            <span class="xp-category">Los Angeles</span>
+            <span class="xp-name">Jeux olympiques 2028</span>
+          </span>
 
-      <img
-        src="images/jo-2028-santa-monica.webp"
-        alt=""
-        loading="lazy">
+          <span class="xp-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
 
-      <div class="experience-overlay">
-        <span class="experience-category">Grand événement</span>
-        <h3>JO 2028</h3>
-      </div>
-
-    </a>
+    </ul>
 
   </div>
 
