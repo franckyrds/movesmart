@@ -3518,6 +3518,150 @@ footer {
 
 }
 
+/* ==========================
+   EXPERIENCES AUTHENTIQUES
+========================== */
+
+.authentic-gift-box {
+  max-width: 1000px;
+
+  margin: 0 auto;
+  padding: 28px 20px;
+
+  text-align: center;
+}
+
+
+.authentic-gift-box h2 {
+  font-size: 1.6rem;
+
+  margin-bottom: 14px;
+
+  color: #fff5ee;
+}
+
+
+.authentic-gift-box p {
+  max-width: 720px;
+
+  margin: 0 auto 24px;
+
+  font-size: 0.9rem;
+  line-height: 1.8;
+
+  color: var(--muted);
+}
+
+
+/* CONTENEUR DES LIENS */
+
+.authentic-gift-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+
+/* STYLE COMMUN DES VIGNETTES */
+
+.authentic-gift-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 50px;
+
+  font-size: 0.82rem;
+  font-weight: 500;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.authentic-gift-links a:hover {
+  transform: translateY(-2px);
+}
+
+
+/* FETES ET TRADITIONS — JAUNE */
+
+.authentic-gift-links .authentic-traditions {
+  color: #f4c542;
+
+  background: rgba(244, 197, 66, 0.07);
+  border-color: rgba(244, 197, 66, 0.35);
+}
+
+
+.authentic-gift-links .authentic-traditions:hover {
+  background: rgba(244, 197, 66, 0.16);
+  border-color: #f4c542;
+}
+
+
+/* SPORTS TRADITIONNELS — BLANC */
+
+.authentic-gift-links .authentic-sports {
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+
+.authentic-gift-links .authentic-sports:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #ffffff;
+}
+
+
+/* PHENOMENES NATURELS — VERT */
+
+.authentic-gift-links .authentic-nature {
+  color: #6ee7a8;
+
+  background: rgba(110, 231, 168, 0.07);
+  border-color: rgba(110, 231, 168, 0.35);
+}
+
+
+.authentic-gift-links .authentic-nature:hover {
+  background: rgba(110, 231, 168, 0.16);
+  border-color: #6ee7a8;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .authentic-gift-box {
+    padding: 20px 0;
+  }
+
+  .authentic-gift-box h2 {
+    font-size: 1.3rem;
+  }
+
+  .authentic-gift-links {
+    gap: 8px;
+  }
+
+  .authentic-gift-links a {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
+
+}
+
 </style>
 
 </head>
@@ -4522,132 +4666,52 @@ Explorer le monde 🌍
 
 </section>
 
-<!-- IDEES CADEAUX PAR OCCASION -->
+<!-- EXPERIENCES AUTHENTIQUES -->
 
-<section class="section fade-up" id="occasions">
+<section class="section fade-up" id="experiences-authentiques">
+
+  <div class="authentic-gift-box">
+
+    <h2>Et si vous offriez une expérience unique ?</h2>
+
+    <p>
+      Partez à la rencontre des traditions du monde,
+      découvrez des sports ancestraux ou émerveillez-vous
+      devant les plus beaux spectacles de la nature.
+    </p>
+
+    <div class="authentic-gift-links">
+
+      <a href="fetes-traditions.html">
+        🎉 Fêtes &amp; traditions →
+      </a>
+
+      <a href="sports-traditionnels.html">
+        🏅 Sports traditionnels →
+      </a>
+
+      <a href="phenomenes-naturels.html">
+        🌌 Phénomènes naturels →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONCLUSION EDITORIALE -->
+
+<section class="section fade-up">
 
   <div class="cta-box">
 
-    <h2>🎁 Un cadeau pour chaque occasion</h2>
+    <h2>Les plus beaux cadeaux se vivent.</h2>
 
     <p>
-      Toute l'année, les occasions de faire plaisir ne manquent pas.
-      Trouvez une idée cadeau originale, adaptée aux envies
-      et à la personnalité de ceux que vous aimez.
+      Noël, Saint-Valentin, anniversaire ou simple envie de faire plaisir :
+      toutes les occasions sont bonnes pour créer de nouveaux souvenirs.
     </p>
-
-    <div class="occasion-grid">
-
-
-      <!-- NOEL -->
-
-      <article class="occasion-card">
-
-        <h3>🎄 Noël</h3>
-
-        <p>
-          Des cartes cadeaux numériques aux sorties en famille,
-          offrez un moment à vivre, même à la dernière minute.
-        </p>
-
-        <a href="#cartes-cadeaux" class="occasion-link">
-          Nos idées cadeaux de Noël →
-        </a>
-
-      </article>
-
-
-      <!-- SAINT-VALENTIN -->
-
-      <article class="occasion-card">
-
-        <h3>❤️ Saint-Valentin</h3>
-
-        <p>
-          Un concert Candlelight, un dîner romantique
-          ou un week-end à deux pour célébrer votre histoire.
-        </p>
-
-        <a href="#amoureux" class="occasion-link">
-          Nos expériences romantiques →
-        </a>
-
-      </article>
-
-
-      <!-- ANNIVERSAIRES -->
-
-      <article class="occasion-card">
-
-        <h3>🎂 Anniversaires</h3>
-
-        <p>
-          Une activité insolite, une place de concert
-          ou un voyage surprise pour marquer une année de plus.
-        </p>
-
-        <a href="#insolite" class="occasion-link">
-          Nos idées cadeaux originales →
-        </a>
-
-      </article>
-
-
-      <!-- FETE DES MERES -->
-
-      <article class="occasion-card">
-
-        <h3>💐 Fête des Mères</h3>
-
-        <p>
-          Offrez un moment de détente, une sortie culturelle,
-          un repas gourmand ou une escapade à partager.
-        </p>
-
-        <a href="#spectacles" class="occasion-link">
-          Trouver une expérience à offrir →
-        </a>
-
-      </article>
-
-
-      <!-- FETE DES PERES -->
-
-      <article class="occasion-card">
-
-        <h3>🏆 Fête des Pères</h3>
-
-        <p>
-          Un match dans un stade mythique, un concert
-          ou une aventure exceptionnelle pour créer de nouveaux souvenirs.
-        </p>
-
-        <a href="#sports" class="occasion-link">
-          Découvrir les événements sportifs →
-        </a>
-
-      </article>
-
-
-      <!-- MARIAGES ET OCCASIONS PARTICULIERES -->
-
-      <article class="occasion-card">
-
-        <h3>💍 Mariages &amp; occasions spéciales</h3>
-
-        <p>
-          Un séjour romantique, une destination de rêve
-          ou une expérience à vivre ensemble pour célébrer
-          les grandes étapes de la vie.
-        </p>
-
-        <a href="#voyages" class="occasion-link">
-          Offrir une escapade →
-        </a>
-
-      </article>
-
-    </div>
 
   </div>
 
