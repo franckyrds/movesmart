@@ -1257,17 +1257,16 @@ margin-bottom:18px;">
 <h3>🐪 Dîner dans le désert</h3>
 
 <p>
-Loin des gratte-ciels, découvre l'ambiance magique du désert entre dunes dorées, spectacles traditionnels et ciel étoilé. Une expérience incontournable lors d'un séjour à Dubaï.
+Loin des gratte-ciels, découvre l'ambiance magique du désert entre dunes dorées, balade à dos de chameau et observation des étoiles. Prolonge cette expérience avec un dîner dans le désert selon l'option choisie.
 </p>
 
-<a href="https://www.getyourguide.fr/dubai-l173/"
+<a href="https://www.getyourguide.fr/dubai-l173/dubai-safari-dans-le-desert-en-soiree-avec-balade-a-dos-de-chameau-et-observation-des-etoiles-t1006855/?partner_id=F9OV4TP&amp;utm_medium=online_publisher"
 target="_blank"
-rel="noopener">
+rel="sponsored noopener">
 Découvrir
 </a>
 
 </div>
-
 <div class="card fade-up">
 
 <img
@@ -1582,7 +1581,9 @@ margin-bottom:18px;">
 Chaque année, les meilleurs joueurs et joueuses du circuit mondial se retrouvent à Dubaï pour l'un des tournois les plus réputés du calendrier ATP et WTA.
 </p>
 
-<a href="https://www.hellotickets.fr/" target="_blank">
+<a href="https://www.hellotickets.fr/billets-dubai-duty-free-tennis-championships/p-29521?qs=tennis+dubai&amp;tap_a=150100-db3f02&amp;tap_s=9884000-08dfab"
+target="_blank"
+rel="sponsored noopener">
 Voir les billets
 </a>
 
@@ -1634,13 +1635,89 @@ margin-bottom:18px;">
 Des artistes internationaux aux grands spectacles de divertissement, Dubaï accueille tout au long de l'année des événements qui attirent des visiteurs du monde entier.
 </p>
 
-<a href="https://www.hellotickets.fr/" target="_blank">
-Voir les spectacles
+<!-- LA PERLE LIVE SHOW -->
+
+<div id="dubai-la-perle" style="
+padding:15px;
+margin-bottom:15px;
+background:rgba(255,255,255,0.05);
+border-radius:14px;">
+
+<h4 style="margin-bottom:8px;">
+✨ La Perle Live Show
+</h4>
+
+<p style="font-size:0.88rem;margin-bottom:12px;">
+Jusqu'au 20 février 2027 — Un spectacle époustouflant mêlant acrobaties aériennes, performances aquatiques et effets visuels spectaculaires.
+</p>
+
+<a href="https://fever.pxf.io/k4ev3M"
+target="_blank"
+rel="sponsored noopener">
+Voir les billets
+</a>
+
+</div>
+
+<!-- STARLIGHT FESTIVAL -->
+
+<div id="dubai-starlight" style="
+padding:15px;
+margin-bottom:15px;
+background:rgba(255,255,255,0.05);
+border-radius:14px;">
+
+<h4 style="margin-bottom:8px;">
+🎶 Starlight Festival 2027
+</h4>
+
+<p style="font-size:0.88rem;margin-bottom:12px;">
+5 novembre 2027 — Un rendez-vous musical à découvrir à Dubaï.
+</p>
+
+<a href="https://fever.pxf.io/n4Gvzx"
+target="_blank"
+rel="sponsored noopener">
+Voir les billets
+</a>
+
+</div>
+
+<!-- LIEN PERMANENT FEVER -->
+
+<a href="https://fever.pxf.io/WOnza3"
+target="_blank"
+rel="sponsored noopener">
+Voir tous les spectacles →
 </a>
 
 </div>
 
 </div>
+
+<!-- RETRAIT AUTOMATIQUE DES EVENEMENTS TERMINES -->
+
+<script>
+(function() {
+  const events = [
+    {
+      id: "dubai-la-perle",
+      end: "2027-02-21T00:00:00+04:00"
+    },
+    {
+      id: "dubai-starlight",
+      end: "2027-11-06T00:00:00+04:00"
+    }
+  ];
+
+  events.forEach(function(event) {
+    if (Date.now() >= new Date(event.end).getTime()) {
+      const element = document.getElementById(event.id);
+      if (element) element.remove();
+    }
+  });
+})();
+</script>
 
 </section>
 
